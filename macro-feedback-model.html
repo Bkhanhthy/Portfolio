@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A mathematical modeling project by Thy (Katie) Bui and Cayla Bovell, exploring feedback loops in consumer spending, inflation and interest rates.">
+  <title>Macroeconomic Feedback Modeling | Katie Bui</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top" class="case-study">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Katie Bui — home">Katie<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects" aria-current="page">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="header-contact" href="index.html#projects">All projects <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" class="shell case-main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <a class="case-back" href="index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+      <p class="eyebrow">Mathematical modeling · Macroeconomics · Spring 2025</p>
+      <h1 id="case-title">Macroeconomic<br>Feedback Modeling<span>.</span></h1>
+      <p class="case-subtitle">Modeling feedback loops in consumer spending, inflation, and interest rates using U.S. economic data from 2000–2019.</p>
+      <div class="case-meta">
+        <span>Thy (Katie) Bui &amp; Cayla Bovell</span><span>MATH 435 · Mathematical Modeling</span><span>Denison University</span>
+      </div>
+      <div class="case-actions">
+        <a class="primary-link" href="assets/macro-modeling-paper.pdf" target="_blank" rel="noopener">Read research paper (PDF) <span aria-hidden="true">↗</span></a>
+        <a class="secondary-link" href="assets/macro-python-work.zip" download>Download Python work <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="case-block case-overview" aria-labelledby="overview-heading">
+      <div>
+        <p class="eyebrow">Research question</p>
+        <h2 id="overview-heading">When do economic feedback loops stabilize or amplify shocks?</h2>
+        <p>We developed a discrete-time model to explore how spending growth, inflation, and policy rates react to changes in one another. The model uses historical U.S. observations to provide qualitative insight into the mechanics of inflationary feedback rather than a precise economic forecast.</p>
+        <h3 class="case-subheading">My contribution</h3>
+        <p>Both authors contributed equally to the model, data, analysis, visualization and writing. My specific focus was the mathematical structure and sensitivity analysis; Cayla focused on calibration, equilibrium and stability analysis.</p>
+      </div>
+      <div class="case-stat-panel">
+        <div><strong>20</strong><span>Years in the historical data window, 2000–2019</span></div>
+        <div><strong>3</strong><span>Modeled economic variables: spending growth, inflation and interest rate</span></div>
+        <div><strong>2</strong><span>Parameters with nonzero spending sensitivity in the model: α and β</span></div>
+      </div>
+    </section>
+
+    <section class="case-block" aria-labelledby="methods-heading">
+      <p class="eyebrow">Methodology</p>
+      <h2 id="methods-heading">Construct, simulate and stress-test a feedback system.</h2>
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>Build a discrete-time model</h3>
+          <p>Formulated annual recurrence equations in which spending responds to changes in inflation, inflation responds to changes in spending, and interest rates respond to inflation.</p>
+        </article>
+        <article class="method-card">
+          <h3>Analyze equilibrium</h3>
+          <p>Identified constant-state equilibria, selected an illustrative policy-based benchmark, and used simulations and linearization to explore responses to perturbations.</p>
+        </article>
+        <article class="method-card">
+          <h3>Test parameter sensitivity</h3>
+          <p>Compared simulated trajectories with historical data using informal fitting, varied α, β and γ, and computed local relative sensitivities and parameter correlations.</p>
+        </article>
+      </div>
+      <div class="tags case-tags"><span>Python</span><span>NumPy</span><span>Matplotlib</span><span>SciPy</span><span>Discrete-time systems</span><span>Sensitivity analysis</span></div>
+    </section>
+
+    <section class="case-block" aria-labelledby="scenarios-heading">
+      <p class="eyebrow">Simulation output</p>
+      <h2 id="scenarios-heading">Parameter choices change the system's behavior.</h2>
+      <figure class="case-figure">
+        <img src="assets/macro-figure-2.png" alt="Three panels compare observed data and two simulated scenarios: the first scenario is relatively smooth, while the second yields large late spending and inflation swings." width="1280" height="764" loading="lazy">
+        <figcaption>Original Figure 2. Observed data points and simulated spending, inflation and interest rates under two parameter scenarios. From the supplied Python project and research paper (p. 6).</figcaption>
+      </figure>
+      <div class="scenario-grid">
+        <article class="scenario-note">
+          <p class="eyebrow">Option 1 · Blue dashed line</p>
+          <h3>More restrained dynamics</h3>
+          <p class="parameter-line">α = 0.98 · β = 0.18 · γ = 0.20</p>
+          <p>Spending and inflation settle into relatively smooth trajectories in this simulation.</p>
+        </article>
+        <article class="scenario-note">
+          <p class="eyebrow">Option 2 · Orange dashed line</p>
+          <h3>Amplified feedback</h3>
+          <p class="parameter-line">α = 0.25 · β = 0.40 · γ = 0.20</p>
+          <p>Changing the sensitivities produces extreme oscillations and unusually large late-period movements, illustrating model risk.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-block" aria-labelledby="sensitivity-heading">
+      <p class="eyebrow">My analytical focus</p>
+      <h2 id="sensitivity-heading">Which parameters actually drive spending?</h2>
+      <div class="case-evidence-grid macro-evidence">
+        <figure class="case-figure">
+          <img src="assets/macro-figure-3.png" alt="Local sensitivity lines over time: alpha and beta vary, while gamma remains at zero." width="640" height="480" loading="lazy">
+          <figcaption>Original Figure 3. Local relative sensitivity of consumer spending to changes in α, β, and γ.</figcaption>
+        </figure>
+        <figure class="case-figure">
+          <img src="assets/macro-figure-4.png" alt="Pairwise parameter sensitivity plots: alpha and beta have squared correlation 0.35; correlations involving gamma are undefined." width="1200" height="400" loading="lazy">
+          <figcaption>Original Figure 4. Pairwise sensitivity correlations. A flat γ sensitivity yields undefined correlations for pairs involving γ.</figcaption>
+        </figure>
+      </div>
+      <ul class="case-findings">
+        <li><strong>α — spending response to inflation:</strong> produces the largest negative spending sensitivity in the displayed experiment.</li>
+        <li><strong>β — inflation response to spending:</strong> also changes spending through the feedback loop; its sensitivity varies over time.</li>
+        <li><strong>γ — interest-rate response to inflation:</strong> has zero spending sensitivity by construction, since the model does not feed interest rates back into spending or inflation.</li>
+      </ul>
+      <p class="case-note">The squared sensitivity correlation for α and β is 0.35 in this experiment. This is a useful diagnostic of parameter separation, not a formal proof of structural identifiability.</p>
+    </section>
+
+    <section class="case-block case-conclusion" aria-labelledby="limitations-heading">
+      <div>
+        <p class="eyebrow">Modeling insight</p>
+        <h2 id="limitations-heading">A useful model makes its limitations visible.</h2>
+        <p>The experiment shows how different feedback strengths can change simulated macroeconomic behavior and why adding a direct interest-rate channel would improve the model. The historical sample is short, parameters were fitted informally, and real-world shocks, fiscal policy, income and consumer confidence were omitted.</p>
+        <p class="case-note">The plotted 30-step perturbation response dampens toward a shifted level. A formal local-stability conclusion requires a Jacobian consistent with the implemented recurrence, and should distinguish convergence to a fixed point from convergence to an equilibrium set.</p>
+      </div>
+      <figure class="case-figure compact-figure">
+        <img src="assets/macro-figure-1.png" alt="A simulated perturbation yields oscillations that become smaller and settle at shifted levels over 30 time steps." width="1000" height="600" loading="lazy">
+        <figcaption>Original Figure 1. Thirty-step deviations from the selected equilibrium.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-block case-download" aria-labelledby="files-heading">
+      <div>
+        <p class="eyebrow">Work samples</p>
+        <h2 id="files-heading">Explore the report and Python implementation.</h2>
+        <p>The original nine-page co-authored report describes the equations, equilibrium analysis, simulations, sensitivity tests and findings. The code archive contains four Python scripts and all four original figures.</p>
+        <p class="case-note">The Python archive preserves the supplied scripts and figures. Running them requires appropriate packages, including NumPy, Matplotlib, SciPy and pandas.</p>
+      </div>
+      <div class="file-stack">
+        <a class="file-card" href="assets/macro-modeling-paper.pdf" target="_blank" rel="noopener"><span><strong>Co-authored research report</strong><small>PDF · 9 pages</small></span><span aria-hidden="true">↗</span></a>
+        <a class="file-card" href="assets/macro-python-work.zip" download><span><strong>Python project files</strong><small>ZIP · 4 scripts + 4 figures</small></span><span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell site-footer">
+    <a class="wordmark" href="index.html">Katie<span>.</span></a>
+    <p>© 2026 Katie Bui.</p>
+    <a href="index.html#projects">All projects ↑</a>
+  </footer>
+</body>
+</html>

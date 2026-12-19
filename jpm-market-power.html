@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Katie Bui's econometric case study of market power and financial stability at JPMorgan Chase, 2014Q1–2024Q3.">
+  <title>Market Power &amp; Financial Stability | Katie Bui</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top" class="case-study">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Katie Bui — home">Katie<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects" aria-current="page">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <a class="header-contact" href="index.html#projects">All projects <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" class="shell case-main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <a class="case-back" href="index.html#projects"><span aria-hidden="true">←</span> Back to projects</a>
+      <p class="eyebrow">Econometrics · Banking · Fall 2026</p>
+      <h1 id="case-title">Market Power &amp;<br>Financial Stability<span>.</span></h1>
+      <p class="case-subtitle">Evidence from the Lerner Index and Z-score at JPMorgan Chase, 2014Q1–2024Q3.</p>
+      <div class="case-meta">
+        <span>Research by Katie Bui</span><span>FIN 440 · Economics of Banking</span><span>Denison University</span>
+      </div>
+      <div class="case-actions">
+        <a class="primary-link" href="assets/market-power-paper.pdf" target="_blank" rel="noopener">Read research paper (PDF) <span aria-hidden="true">↗</span></a>
+        <a class="secondary-link" href="assets/market-power-analysis.R" download>Download R code <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="case-block case-overview" aria-labelledby="overview-heading">
+      <div>
+        <p class="eyebrow">The research question</p>
+        <h2 id="overview-heading">Does market power make a bank more stable?</h2>
+        <p>Banking competition can benefit consumers, but tighter profit margins may affect institutions' capacity to absorb financial losses. I examined whether JPMorgan Chase's pricing power was associated with financial stability, measured by the accounting-based Z-score.</p>
+      </div>
+      <div class="case-stat-panel">
+        <div><strong>43</strong><span>Quarterly observations</span></div>
+        <div><strong>69.8%</strong><span>Variation explained by the controlled model (R²)</span></div>
+        <div><strong>+47.77</strong><span>Associated Z-score change for a 0.10 rise in Lerner, holding controls constant (p &lt; 0.01)</span></div>
+      </div>
+    </section>
+
+    <section class="case-block" aria-labelledby="methods-heading">
+      <p class="eyebrow">Methodology</p>
+      <h2 id="methods-heading">From financial data to an econometric model.</h2>
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>Construct the dataset</h3>
+          <p>Collected quarterly JPMorgan financial statements from Bloomberg Terminal and aggregated monthly unemployment and CPI data from FRED into quarterly measures.</p>
+        </article>
+        <article class="method-card">
+          <h3>Estimate market power</h3>
+          <p>Estimated a translog cost function, derived cost elasticity and marginal cost, then calculated the Lerner index as a measure of the price-to-marginal-cost markup.</p>
+        </article>
+        <article class="method-card">
+          <h3>Test financial stability</h3>
+          <p>Compared three OLS specifications using the Z-score: Lerner alone, Lerner with balance-sheet and macroeconomic controls, and an additional squared Lerner term.</p>
+        </article>
+      </div>
+      <div class="tags case-tags"><span>Bloomberg Terminal</span><span>FRED</span><span>R</span><span>Excel</span><span>Translog cost function</span><span>OLS regression</span></div>
+    </section>
+
+    <section class="case-block" aria-labelledby="evidence-heading">
+      <p class="eyebrow">Research output</p>
+      <h2 id="evidence-heading">Cost, stability and pricing power over time.</h2>
+      <figure class="case-figure">
+        <img src="assets/jpm-trends.png" alt="Three line plots from 2014 to 2024: cost elasticity falls around 2020 and rises after 2022; Z-score peaks around 2017 and falls during 2020–2022; Lerner index rises around 2020–2021 and then declines." width="1088" height="764">
+        <figcaption>Figure 1 from the original research paper (p. 10). Cost elasticity, Z-score and Lerner index, 2014Q1–2024Q3. These are the actual R-generated plots, not illustrative data.</figcaption>
+      </figure>
+      <p class="case-summary">Around the onset of COVID-19, market power increased while cost elasticity and the Z-score fell. Their differing movements motivated a regression model that accounted for both bank characteristics and the macroeconomic environment.</p>
+    </section>
+
+    <section class="case-block" aria-labelledby="results-heading">
+      <p class="eyebrow">Findings</p>
+      <h2 id="results-heading">The relationship changes when controls are included.</h2>
+      <div class="case-table-wrap" role="region" aria-label="Regression model comparison" tabindex="0">
+        <table class="case-table">
+          <caption>Selected results from Table 2 of the research paper (43 observations per model).</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Lerner coefficient</th><th scope="col">R²</th><th scope="col">Interpretation</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1 · Linear</th><td>−19.469</td><td>0.0003</td><td>No statistically significant relationship.</td></tr>
+            <tr class="preferred-model"><th scope="row">2 · With controls</th><td>+477.729***</td><td>0.698</td><td>Positive association with stability.</td></tr>
+            <tr><th scope="row">3 · Quadratic</th><td>−446.048</td><td>0.706</td><td>Squared term not statistically significant.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="case-note">*** p &lt; 0.01. The controlled models include loan-to-asset ratio, deposit-to-asset ratio, unemployment and inflation; the quadratic model additionally includes Lerner squared.</p>
+      <p class="case-summary">The Lerner index by itself explained almost none of the variation in JPMorgan's Z-score. Adding controls revealed a positive association that is consistent with the competition-fragility hypothesis; adding the squared term did not provide statistically significant evidence of a nonlinear relationship.</p>
+    </section>
+
+    <section class="case-block case-conclusion" aria-labelledby="implications-heading">
+      <div>
+        <p class="eyebrow">Implications</p>
+        <h2 id="implications-heading">What the findings mean for risk management.</h2>
+        <p>The study suggests examining pricing power alongside lending margins, deposit funding costs and credit quality. This combination can inform risk monitoring and discussions about financial resilience under changing competitive and macroeconomic conditions.</p>
+      </div>
+      <aside class="case-limitation">
+        <h3>Scope and limitations</h3>
+        <p>The study covers one bank over 43 quarters. The results describe statistical associations, not causal effects, and do not establish the same relationship for other banks or systemic financial stability.</p>
+      </aside>
+    </section>
+
+    <section class="case-block case-download" aria-labelledby="files-heading">
+      <div>
+        <p class="eyebrow">Work samples</p>
+        <h2 id="files-heading">Explore the original research.</h2>
+        <p>The full 16-page paper includes the literature review, econometric methodology, regression tables and policy discussion. The original R script includes data preparation, model estimation, visualizations and output generation.</p>
+        <p class="case-note">Running the script requires the original JPMorgan Bloomberg CSV and internet access to retrieve FRED data. The Bloomberg input dataset is not included in this portfolio.</p>
+      </div>
+      <div class="file-stack">
+        <a class="file-card" href="assets/market-power-paper.pdf" target="_blank" rel="noopener"><span><strong>Research paper</strong><small>PDF · 16 pages</small></span><span aria-hidden="true">↗</span></a>
+        <a class="file-card" href="assets/market-power-analysis.R" download><span><strong>Original R analysis</strong><small>R source file</small></span><span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <a class="wordmark" href="index.html">Katie<span>.</span></a>
+    <p>© 2026 Katie Bui.</p>
+    <a href="index.html#projects">All projects ↑</a>
+  </footer>
+</body>
+</html>
